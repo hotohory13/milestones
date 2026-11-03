@@ -1,0 +1,217 @@
+{
+  "timestamp": "2026-11-03 17:30:18",
+  "model": "llama3.1:8b",
+  "total_cases": 5,
+  "summary": {
+    "unconstrained": {
+      "success_rate": 1.0,
+      "total_syntax_errors": 0,
+      "total_schema_errors": 0,
+      "avg_retries": 0.0,
+      "avg_latency_sec": 5.106,
+      "avg_throughput_tps": 18.7
+    },
+    "grammar_fsm": {
+      "success_rate": 1.0,
+      "total_syntax_errors": 0,
+      "total_schema_errors": 0,
+      "avg_retries": 0.0,
+      "avg_latency_sec": 2.757,
+      "avg_throughput_tps": 20.98
+    }
+  },
+  "cases_unconstrained": [
+    {
+      "success": true,
+      "retries": 0,
+      "syntax_errors": 0,
+      "schema_errors": 0,
+      "total_tokens": 69,
+      "latency_sec": 13.11,
+      "throughput_tps": 5.26,
+      "extracted_data": {
+        "service_name": "db-auth",
+        "severity": "critical",
+        "error_code": 5003,
+        "summary": "connection pool was completely exhausted under heavy traffic",
+        "actions_taken": [
+          "restarted postgres container",
+          "scaled pool size to 100"
+        ]
+      }
+    },
+    {
+      "success": true,
+      "retries": 0,
+      "syntax_errors": 0,
+      "schema_errors": 0,
+      "total_tokens": 67,
+      "latency_sec": 3.04,
+      "throughput_tps": 22.04,
+      "extracted_data": {
+        "service_name": "nginx-edge",
+        "severity": "low",
+        "error_code": 4041,
+        "summary": "static bundle asset not found",
+        "actions_taken": [
+          "purged cdn cache",
+          "redeployed frontend static assets"
+        ]
+      }
+    },
+    {
+      "success": true,
+      "retries": 0,
+      "syntax_errors": 0,
+      "schema_errors": 0,
+      "total_tokens": 65,
+      "latency_sec": 2.946,
+      "throughput_tps": 22.06,
+      "extracted_data": {
+        "service_name": "pay-core",
+        "severity": "high",
+        "error_code": 5020,
+        "summary": "upstream payment gateway timed out on authorization",
+        "actions_taken": [
+          "enabled circuit breaker",
+          "routed transactions to secondary provider"
+        ]
+      }
+    },
+    {
+      "success": true,
+      "retries": 0,
+      "syntax_errors": 0,
+      "schema_errors": 0,
+      "total_tokens": 71,
+      "latency_sec": 3.187,
+      "throughput_tps": 22.28,
+      "extracted_data": {
+        "service_name": "Cache tier",
+        "severity": "medium",
+        "error_code": 3012,
+        "summary": "memory utilization exceeded 85 percent threshold",
+        "actions_taken": [
+          "flushed expired keys",
+          "switched eviction policy to allkeys-lru"
+        ]
+      }
+    },
+    {
+      "success": true,
+      "retries": 0,
+      "syntax_errors": 0,
+      "schema_errors": 0,
+      "total_tokens": 71,
+      "latency_sec": 3.248,
+      "throughput_tps": 21.86,
+      "extracted_data": {
+        "service_name": "minio-s3",
+        "severity": "critical",
+        "error_code": 5070,
+        "summary": "disk quota completely filled on volume 4",
+        "actions_taken": [
+          "deleted temporary staging files",
+          "expanded volume by 500GB"
+        ]
+      }
+    }
+  ],
+  "cases_grammar_fsm": [
+    {
+      "success": true,
+      "retries": 0,
+      "syntax_errors": 0,
+      "schema_errors": 0,
+      "total_tokens": 56,
+      "latency_sec": 2.655,
+      "throughput_tps": 21.09,
+      "extracted_data": {
+        "service_name": "db-auth",
+        "severity": "critical",
+        "error_code": 5003,
+        "summary": "connection pool exhausted under heavy traffic",
+        "actions_taken": [
+          "restarted postgres container",
+          "scaled pool size to 100"
+        ]
+      }
+    },
+    {
+      "success": true,
+      "retries": 0,
+      "syntax_errors": 0,
+      "schema_errors": 0,
+      "total_tokens": 57,
+      "latency_sec": 2.746,
+      "throughput_tps": 20.76,
+      "extracted_data": {
+        "service_name": "nginx-edge",
+        "severity": "low",
+        "error_code": 4041,
+        "summary": "static bundle asset not found",
+        "actions_taken": [
+          "purged cdn cache",
+          "redeployed frontend static assets"
+        ]
+      }
+    },
+    {
+      "success": true,
+      "retries": 0,
+      "syntax_errors": 0,
+      "schema_errors": 0,
+      "total_tokens": 55,
+      "latency_sec": 2.603,
+      "throughput_tps": 21.13,
+      "extracted_data": {
+        "service_name": "pay-core",
+        "severity": "high",
+        "error_code": 5020,
+        "summary": "upstream payment gateway timed out on authorization",
+        "actions_taken": [
+          "enabled circuit breaker",
+          "routed transactions to secondary provider"
+        ]
+      }
+    },
+    {
+      "success": true,
+      "retries": 0,
+      "syntax_errors": 0,
+      "schema_errors": 0,
+      "total_tokens": 63,
+      "latency_sec": 3.045,
+      "throughput_tps": 20.69,
+      "extracted_data": {
+        "service_name": "Cache tier redis-cluster",
+        "severity": "medium",
+        "error_code": 3012,
+        "summary": "memory utilization exceeded 85 percent threshold",
+        "actions_taken": [
+          "flushed expired keys",
+          "switched eviction policy to allkeys-lru"
+        ]
+      }
+    },
+    {
+      "success": true,
+      "retries": 0,
+      "syntax_errors": 0,
+      "schema_errors": 0,
+      "total_tokens": 58,
+      "latency_sec": 2.734,
+      "throughput_tps": 21.21,
+      "extracted_data": {
+        "service_name": "minio-s3",
+        "severity": "critical",
+        "error_code": 5070,
+        "summary": "disk quota completely filled on volume 4",
+        "actions_taken": [
+          "deleted temporary staging files",
+          "expanded volume by 500GB"
+        ]
+      }
+    }
+  ]
+}
