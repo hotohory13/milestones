@@ -1,0 +1,610 @@
+{
+  "model": "llama3.1:8b",
+  "embedding_model": "nomic-embed-text",
+  "total_cases": 30,
+  "mean_context_recall_pct": 100.0,
+  "mean_context_precision_mrr_pct": 100.0,
+  "mean_faithfulness_pct": 100.0,
+  "cases": [
+    {
+      "id": 1,
+      "question": "What does CPU stand for?",
+      "target_doc": "doc_1",
+      "hybrid_retrieved": [
+        "doc_1",
+        "doc_35",
+        "doc_2",
+        "doc_20",
+        "doc_4"
+      ],
+      "reranked_ids": [
+        "doc_1",
+        "doc_35"
+      ],
+      "generated_answer": "CPU stands for Central Processing Unit.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 2,
+      "question": "What is RAM used for?",
+      "target_doc": "doc_2",
+      "hybrid_retrieved": [
+        "doc_2",
+        "doc_35",
+        "doc_3",
+        "doc_1",
+        "doc_10"
+      ],
+      "reranked_ids": [
+        "doc_2",
+        "doc_1"
+      ],
+      "generated_answer": "RAM is used to temporarily store data, operating system instructions, and active programs currently in use by the CPU.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 3,
+      "question": "What does ROM mean?",
+      "target_doc": "doc_3",
+      "hybrid_retrieved": [
+        "doc_3",
+        "doc_2",
+        "doc_1",
+        "doc_4",
+        "doc_6"
+      ],
+      "reranked_ids": [
+        "doc_3",
+        "doc_2"
+      ],
+      "generated_answer": "ROM means Read Only Memory, which is non-volatile memory containing permanent or semi-permanent data.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 4,
+      "question": "What is an operating system?",
+      "target_doc": "doc_4",
+      "hybrid_retrieved": [
+        "doc_4",
+        "doc_1",
+        "doc_2",
+        "doc_9",
+        "doc_15"
+      ],
+      "reranked_ids": [
+        "doc_4",
+        "doc_1"
+      ],
+      "generated_answer": "An operating system is system software that manages computer hardware and software resources. It provides common services and abstraction layers for computer programs.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 5,
+      "question": "What is an algorithm?",
+      "target_doc": "doc_5",
+      "hybrid_retrieved": [
+        "doc_5",
+        "doc_24",
+        "doc_25",
+        "doc_7",
+        "doc_12"
+      ],
+      "reranked_ids": [
+        "doc_5",
+        "doc_25"
+      ],
+      "generated_answer": "A finite, well-defined sequence of step-by-step instructions or mathematical steps designed to solve a specific problem or perform a computation efficiently.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 6,
+      "question": "What is a variable?",
+      "target_doc": "doc_6",
+      "hybrid_retrieved": [
+        "doc_6",
+        "doc_7",
+        "doc_30",
+        "doc_10",
+        "doc_8"
+      ],
+      "reranked_ids": [
+        "doc_6",
+        "doc_10"
+      ],
+      "generated_answer": "A variable is a named storage location in computer memory that holds a value.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 7,
+      "question": "What is a loop in programming?",
+      "target_doc": "doc_7",
+      "hybrid_retrieved": [
+        "doc_7",
+        "doc_6",
+        "doc_10",
+        "doc_16",
+        "doc_8"
+      ],
+      "reranked_ids": [
+        "doc_7",
+        "doc_8"
+      ],
+      "generated_answer": "A loop is a programming control structure that repeatedly executes a block of code as long as a specified condition remains true.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 8,
+      "question": "What is a function?",
+      "target_doc": "doc_8",
+      "hybrid_retrieved": [
+        "doc_8",
+        "doc_24",
+        "doc_29",
+        "doc_7",
+        "doc_6"
+      ],
+      "reranked_ids": [
+        "doc_8",
+        "doc_24"
+      ],
+      "generated_answer": "A function is a reusable, self-contained block of code designed to perform a single specific task.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 9,
+      "question": "What does OOP stand for?",
+      "target_doc": "doc_9",
+      "hybrid_retrieved": [
+        "doc_9",
+        "doc_10",
+        "doc_11",
+        "doc_13",
+        "doc_4"
+      ],
+      "reranked_ids": [
+        "doc_9",
+        "doc_10"
+      ],
+      "generated_answer": "Object-Oriented Programming.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 10,
+      "question": "What is a class in OOP?",
+      "target_doc": "doc_10",
+      "hybrid_retrieved": [
+        "doc_10",
+        "doc_11",
+        "doc_13",
+        "doc_9",
+        "doc_12"
+      ],
+      "reranked_ids": [
+        "doc_10",
+        "doc_9"
+      ],
+      "generated_answer": "In object-oriented programming, a class is an extensible code template or blueprint used for creating objects, defining initial values for state and implementations of behavior.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 11,
+      "question": "What is an object in OOP?",
+      "target_doc": "doc_11",
+      "hybrid_retrieved": [
+        "doc_11",
+        "doc_9",
+        "doc_10",
+        "doc_13",
+        "doc_4"
+      ],
+      "reranked_ids": [
+        "doc_11",
+        "doc_9"
+      ],
+      "generated_answer": "An object in OOP is a concrete instance of a class, encapsulating specific data values and operating using the methods defined by its parent class.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 12,
+      "question": "What is inheritance?",
+      "target_doc": "doc_12",
+      "hybrid_retrieved": [
+        "doc_12",
+        "doc_9",
+        "doc_10",
+        "doc_2",
+        "doc_14"
+      ],
+      "reranked_ids": [
+        "doc_12",
+        "doc_9"
+      ],
+      "generated_answer": "Inheritance is an object-oriented mechanism where a new derived class can inherit and reuse properties, attributes, and methods of an existing base class.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 13,
+      "question": "What is encapsulation?",
+      "target_doc": "doc_13",
+      "hybrid_retrieved": [
+        "doc_13",
+        "doc_9",
+        "doc_23",
+        "doc_2",
+        "doc_15"
+      ],
+      "reranked_ids": [
+        "doc_13",
+        "doc_9"
+      ],
+      "generated_answer": "Encapsulation is the practice of wrapping data and methods into a single unit (class) to prevent unauthorized modifications. It is a fundamental OOP practice that restricts direct access to internal object components.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 14,
+      "question": "What is polymorphism?",
+      "target_doc": "doc_14",
+      "hybrid_retrieved": [
+        "doc_14",
+        "doc_9",
+        "doc_12",
+        "doc_2",
+        "doc_10"
+      ],
+      "reranked_ids": [
+        "doc_14",
+        "doc_9"
+      ],
+      "generated_answer": "Polymorphism is the ability of different classes to provide different implementations for the same interface or method call.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 15,
+      "question": "What is a database?",
+      "target_doc": "doc_15",
+      "hybrid_retrieved": [
+        "doc_15",
+        "doc_18",
+        "doc_16",
+        "doc_17",
+        "doc_6"
+      ],
+      "reranked_ids": [
+        "doc_15",
+        "doc_18"
+      ],
+      "generated_answer": "A database is an organized collection of structured data and information stored electronically in a computer system, managed by a Database Management System (DBMS).",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 16,
+      "question": "What does SQL stand for?",
+      "target_doc": "doc_16",
+      "hybrid_retrieved": [
+        "doc_16",
+        "doc_17",
+        "doc_15",
+        "doc_35",
+        "doc_18"
+      ],
+      "reranked_ids": [
+        "doc_16",
+        "doc_17"
+      ],
+      "generated_answer": "Structured Query Language.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 17,
+      "question": "What does SELECT do in SQL?",
+      "target_doc": "doc_17",
+      "hybrid_retrieved": [
+        "doc_17",
+        "doc_16",
+        "doc_15",
+        "doc_6",
+        "doc_18"
+      ],
+      "reranked_ids": [
+        "doc_17",
+        "doc_16"
+      ],
+      "generated_answer": "The SELECT statement in SQL is used to query and retrieve data from one or more database tables. It retrieves specific data based on specified criteria, columns, and filtering conditions.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 18,
+      "question": "What is a primary key?",
+      "target_doc": "doc_18",
+      "hybrid_retrieved": [
+        "doc_18",
+        "doc_19",
+        "doc_23",
+        "doc_1",
+        "doc_24"
+      ],
+      "reranked_ids": [
+        "doc_18",
+        "doc_19"
+      ],
+      "generated_answer": "A primary key is a specific column or set of columns in a database table that uniquely identifies each individual row or record.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 19,
+      "question": "What is a foreign key?",
+      "target_doc": "doc_19",
+      "hybrid_retrieved": [
+        "doc_19",
+        "doc_18",
+        "doc_23",
+        "doc_8",
+        "doc_24"
+      ],
+      "reranked_ids": [
+        "doc_19",
+        "doc_18"
+      ],
+      "generated_answer": "A foreign key is a column or set of columns in one table that links to and references the primary key of another table.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 20,
+      "question": "What is an IP address?",
+      "target_doc": "doc_20",
+      "hybrid_retrieved": [
+        "doc_20",
+        "doc_32",
+        "doc_21",
+        "doc_12",
+        "doc_22"
+      ],
+      "reranked_ids": [
+        "doc_20",
+        "doc_32"
+      ],
+      "generated_answer": "A unique numerical identifier assigned to each device connected to a computer network that uses the Internet Protocol for communication.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 21,
+      "question": "What is HTTP?",
+      "target_doc": "doc_21",
+      "hybrid_retrieved": [
+        "doc_21",
+        "doc_22",
+        "doc_20",
+        "doc_2",
+        "doc_29"
+      ],
+      "reranked_ids": [
+        "doc_21",
+        "doc_22"
+      ],
+      "generated_answer": "HTTP is an application layer network protocol used for distributed, collaborative web communication and transmitting hypermedia documents across the Internet.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 22,
+      "question": "What is HTTPS?",
+      "target_doc": "doc_22",
+      "hybrid_retrieved": [
+        "doc_22",
+        "doc_21",
+        "doc_2",
+        "doc_23",
+        "doc_16"
+      ],
+      "reranked_ids": [
+        "doc_22",
+        "doc_21"
+      ],
+      "generated_answer": "HTTPS is an extension of HTTP encrypted using Transport Layer Security (TLS) or SSL.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 23,
+      "question": "What is encryption?",
+      "target_doc": "doc_23",
+      "hybrid_retrieved": [
+        "doc_23",
+        "doc_22",
+        "doc_2",
+        "doc_24",
+        "doc_16"
+      ],
+      "reranked_ids": [
+        "doc_23",
+        "doc_24"
+      ],
+      "generated_answer": "Encryption is the cryptographic process of encoding plaintext data into unreadable ciphertext so that only authorized parties holding the decryption key can read and access it.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 24,
+      "question": "What is a hash function?",
+      "target_doc": "doc_24",
+      "hybrid_retrieved": [
+        "doc_24",
+        "doc_8",
+        "doc_21",
+        "doc_7",
+        "doc_22"
+      ],
+      "reranked_ids": [
+        "doc_24",
+        "doc_8"
+      ],
+      "generated_answer": "A hash function is a mathematical algorithm that transforms arbitrary sized input data into a fixed size output string, designed to be fast and one-way.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 25,
+      "question": "What is machine learning?",
+      "target_doc": "doc_25",
+      "hybrid_retrieved": [
+        "doc_25",
+        "doc_26",
+        "doc_27",
+        "doc_35",
+        "doc_28"
+      ],
+      "reranked_ids": [
+        "doc_25",
+        "doc_26"
+      ],
+      "generated_answer": "Machine learning is a branch of artificial intelligence focused on building algorithms that learn patterns and statistical relationships from training data to make predictions without explicit rules.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 26,
+      "question": "What is supervised learning?",
+      "target_doc": "doc_26",
+      "hybrid_retrieved": [
+        "doc_26",
+        "doc_25",
+        "doc_27",
+        "doc_28",
+        "doc_35"
+      ],
+      "reranked_ids": [
+        "doc_26",
+        "doc_25"
+      ],
+      "generated_answer": "Supervised learning is an ML approach where algorithms are trained on labelled examples consisting of input features and corresponding ground truth target outputs. It is a method of machine learning where algorithms learn patterns and statistical relationships from labelled data to make predictions.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 27,
+      "question": "What is overfitting?",
+      "target_doc": "doc_27",
+      "hybrid_retrieved": [
+        "doc_27",
+        "doc_13",
+        "doc_2",
+        "doc_9",
+        "doc_16"
+      ],
+      "reranked_ids": [
+        "doc_27",
+        "doc_9"
+      ],
+      "generated_answer": "Overfitting occurs when a machine learning model memorizes noise and details of the training data so closely that it fails to generalize accurately to unseen test data.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 28,
+      "question": "What is a neural network?",
+      "target_doc": "doc_28",
+      "hybrid_retrieved": [
+        "doc_28",
+        "doc_25",
+        "doc_20",
+        "doc_26",
+        "doc_21"
+      ],
+      "reranked_ids": [
+        "doc_28",
+        "doc_25"
+      ],
+      "generated_answer": "A neural network is a computational model inspired by biological brains, composed of interconnected processing units (neurons) organized in layers to model complex relationships.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 29,
+      "question": "What is an API?",
+      "target_doc": "doc_29",
+      "hybrid_retrieved": [
+        "doc_29",
+        "doc_21",
+        "doc_12",
+        "doc_20",
+        "doc_34"
+      ],
+      "reranked_ids": [
+        "doc_29",
+        "doc_21"
+      ],
+      "generated_answer": "An API is a set of rules, protocols, and definitions that allows different software applications and components to communicate with each other.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    },
+    {
+      "id": 30,
+      "question": "What is version control?",
+      "target_doc": "doc_30",
+      "hybrid_retrieved": [
+        "doc_30",
+        "doc_7",
+        "doc_34",
+        "doc_2",
+        "doc_4"
+      ],
+      "reranked_ids": [
+        "doc_30",
+        "doc_7"
+      ],
+      "generated_answer": "A version control system is a software tool that tracks changes made to source code and files over time. It allows teams to collaborate, branch, and revert revisions safely.",
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1
+    }
+  ]
+}
