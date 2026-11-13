@@ -111,6 +111,10 @@ def parse_and_validate(raw_text: str):
 
 
 def extract_unconstrained(text: str, model: str = DEFAULT_MODEL, max_retries: int = 3):
+    """
+    Calls the LLM with a standard natural-language prompt asking for JSON.
+    If the response has syntax errors or schema violations, it retries up to max_retries.
+    """
     schema_hint = json.dumps(IncidentReport.model_json_schema()["properties"], indent=2)
     prompt = (
         "Extract the incident information from the text into a valid JSON object.\n"

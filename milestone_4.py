@@ -1,19 +1,3 @@
-"""
-Milestone 4: Self-Hosted Hybrid RAG Pipeline
-=============================================
-A clean, student-style implementation of an end-to-end Hybrid RAG pipeline:
-1. Local Vector Database: ChromaDB (in-memory) storing dense embeddings.
-2. Dense Retrieval: Ollama embeddings ('nomic-embed-text').
-3. Sparse Retrieval: Okapi BM25 implementation in pure Python.
-4. Hybrid Fusion: Reciprocal Rank Fusion (RRF) combining Dense + BM25.
-5. Local Cross-Encoder Reranker: LLM-based reranking scoring relevance.
-6. RAG Generation: Grounded answer generation with Llama 3.1 8B.
-7. Retrieval Quality Evaluation:
-   - Context Recall (Did retrieved chunks contain ground-truth facts?)
-   - Context Precision (Did relevant chunks rank at the top?)
-   - Faithfulness (Is the answer strictly supported by the retrieved context?)
-"""
-
 import argparse
 import json
 import math
@@ -21,12 +5,8 @@ import re
 import urllib.request
 from collections import Counter
 from pathlib import Path
-
 import chromadb
 
-# ---------------------------------------------------------
-# 1. Corpus of Computer Science Knowledge Documents (35 chunks)
-# ---------------------------------------------------------
 CORPUS = [
     {
         "id": "doc_1",
@@ -206,9 +186,7 @@ CORPUS = [
     }
 ]
 
-# ---------------------------------------------------------
-# 2. Week 2 Evaluation Test Cases (30 Golden CS Cases)
-# ---------------------------------------------------------
+
 TEST_CASES = [
     {"id": 1, "target_doc": "doc_1", "q": "What does CPU stand for?", "must": ["central processing unit"]},
     {"id": 2, "target_doc": "doc_2", "q": "What is RAM used for?", "must": ["tempor", "data"]},
@@ -243,9 +221,6 @@ TEST_CASES = [
 ]
 
 
-# ---------------------------------------------------------
-# 3. Ollama API Utilities (Dense Embeddings & LLM Generation)
-# ---------------------------------------------------------
 def get_ollama_embedding(text, model="nomic-embed-text", host="http://localhost:11434"):
     """Get dense embedding vector for text using Ollama."""
     data = json.dumps({"model": model, "prompt": text}).encode("utf-8")
@@ -262,9 +237,6 @@ def call_ollama(prompt, model="llama3.1:8b", host="http://localhost:11434"):
         return json.loads(resp.read().decode("utf-8"))["response"].strip()
 
 
-# ---------------------------------------------------------
-# 4. Sparse BM25 Retrieval Engine
-# ---------------------------------------------------------
 class BM25Engine:
     """Okapi BM25 implementation for lexical sparse retrieval."""
     def __init__(self, corpus, k1=1.5, b=0.75):
@@ -307,9 +279,6 @@ class BM25Engine:
         return scores[:top_k]
 
 
-# ---------------------------------------------------------
-# 5. Hybrid Retrieval Pipeline (Dense + BM25 + RRF)
-# ---------------------------------------------------------
 class HybridRAGPipeline:
     def __init__(self, corpus, embed_model="nomic-embed-text", llm_model="llama3.1:8b"):
         self.corpus = corpus
@@ -317,16 +286,13 @@ class HybridRAGPipeline:
         self.embed_model = embed_model
         self.llm_model = llm_model
 
-        # 1. Initialize BM25 Sparse Engine
         print("[Init] Initializing BM25 sparse search engine...")
         self.bm25 = BM25Engine(corpus)
 
-        # 2. Initialize ChromaDB Dense Vector Store
         print("[Init] Initializing local ChromaDB vector database...")
         self.chroma_client = chromadb.Client()
         self.collection = self.chroma_client.create_collection("cs_hybrid_rag")
 
-        # Index dense embeddings
         print(f"[Init] Computing embeddings for {len(corpus)} documents with '{embed_model}'...")
         doc_embeddings = []
         doc_ids = []
@@ -346,7 +312,6 @@ class HybridRAGPipeline:
         print("[Init] Dense indexing completed successfully.")
 
     def search_dense(self, query, top_k=5):
-        """Retrieve top_k documents using dense embeddings from ChromaDB."""
         query_emb = get_ollama_embedding(query, model=self.embed_model)
         results = self.collection.query(
             query_embeddings=[query_emb],
@@ -356,10 +321,6 @@ class HybridRAGPipeline:
         return [(doc_id, 1.0 / (1.0 + idx)) for idx, doc_id in enumerate(retrieved_ids)]
 
     def search_hybrid(self, query, top_k=5, rrf_k=60):
-        """
-        Combine Dense and BM25 retrievals using Reciprocal Rank Fusion (RRF).
-        RRF_score(d) = sum( 1 / (rrf_k + rank) )
-        """
         dense_results = self.search_dense(query, top_k=top_k)
         bm25_results = self.bm25.search(query, top_k=top_k)
 
@@ -373,10 +334,7 @@ class HybridRAGPipeline:
         return rrf_scores.most_common(top_k)
 
     def rerank(self, query, candidate_ids, top_k=2):
-        """
-        Local Cross-Encoder Reranker using Llama 3.1 8B.
-        Ranks candidate documents in order of relevance to the query.
-        """
+
         if len(candidate_ids) <= 1:
             return candidate_ids[:top_k]
 
@@ -406,7 +364,6 @@ Ranking:"""
             return candidate_ids[:top_k]
 
     def generate_answer(self, query, context_ids):
-        """Generate grounded answer using retrieved contexts."""
         contexts = [f"- {self.corpus_by_id[cid]['title']}: {self.corpus_by_id[cid]['text']}" for cid in context_ids]
         context_str = "\n".join(contexts)
 
@@ -421,24 +378,16 @@ Answer:"""
         return call_ollama(prompt, model=self.llm_model)
 
 
-# ---------------------------------------------------------
-# 6. Evaluation Metrics: Recall, Precision, Faithfulness
-# ---------------------------------------------------------
+
 def evaluate_context_recall(retrieved_text, must_contain_terms):
-    """
-    Context Recall: Checks what proportion of ground truth key terms
-    are present in the retrieved context chunks.
-    """
+
     text_lower = retrieved_text.lower()
     matches = [term for term in must_contain_terms if term.lower() in text_lower]
     return len(matches) / max(len(must_contain_terms), 1)
 
 
 def evaluate_context_precision(retrieved_ids, target_doc_id):
-    """
-    Context Precision (MRR / Precision@Rank):
-    Returns 1 / rank of the target ground truth doc if present in retrieved chunks.
-    """
+
     if target_doc_id in retrieved_ids:
         rank = retrieved_ids.index(target_doc_id) + 1
         return 1.0 / rank
@@ -471,9 +420,6 @@ Score:"""
         return 1
 
 
-# ---------------------------------------------------------
-# 7. Main Benchmark Harness
-# ---------------------------------------------------------
 def main():
     parser = argparse.ArgumentParser(description="Milestone 4: Self-Hosted Hybrid RAG Pipeline")
     parser.add_argument("--model", default="llama3.1:8b", help="LLM for generation and reranking")
@@ -487,7 +433,6 @@ def main():
     print(f"   Model: {args.model} | Embeddings: {args.embed_model}")
     print("=" * 75)
 
-    # 1. Initialize Hybrid RAG Pipeline
     pipeline = HybridRAGPipeline(CORPUS, embed_model=args.embed_model, llm_model=args.model)
 
     cases_to_run = TEST_CASES[:args.limit] if args.limit > 0 else TEST_CASES
@@ -506,18 +451,13 @@ def main():
         target = case["target_doc"]
         must = case["must"]
 
-        # Step A: Hybrid Retrieval (Dense + BM25 via RRF)
         fused_candidates = pipeline.search_hybrid(q, top_k=5)
         hybrid_ids = [doc_id for doc_id, _ in fused_candidates]
 
-        # Step B: Local Cross-Encoder Reranking
         reranked_ids = pipeline.rerank(q, hybrid_ids, top_k=2)
-
-        # Step C: RAG Generation
         context_text = " ".join([pipeline.corpus_by_id[cid]["text"] for cid in reranked_ids])
         answer = pipeline.generate_answer(q, reranked_ids)
 
-        # Step D: Metrics Calculation
         recall = evaluate_context_recall(context_text, must)
         precision = evaluate_context_precision(reranked_ids, target)
         faith = evaluate_faithfulness(answer, context_text, llm_model=args.model)

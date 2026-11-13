@@ -6,20 +6,15 @@ import time
 import urllib.request
 from pathlib import Path
 
-# =====================================================================
-# Configuration
-# =====================================================================
+
 MODEL_NAME = "llama3.1:8b"
 CONTEXT_LENGTHS = [1024, 2048, 4096, 8192]
 NEW_TOKENS = 32
 OLLAMA_URL = "http://localhost:11434/api/generate"
 
 
-# =====================================================================
-# Helper: Measure GPU Memory
-# =====================================================================
+
 def get_gpu_vram():
-    """Reads current GPU VRAM usage in GB using nvidia-smi."""
     try:
         cmd = ["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"]
         output = subprocess.check_output(cmd, encoding="utf-8", stderr=subprocess.DEVNULL)
@@ -29,31 +24,15 @@ def get_gpu_vram():
         return 0.0
 
 
-# =====================================================================
-# Helper: Create Prompt with Target Token Count
-# =====================================================================
+
 def build_prompt(target_tokens):
-    """
-    Builds a prompt roughly matching the target token length.
-    Each repeated sentence is about 10 tokens.
-    """
     sentence = "Explain one fundamental computer science concept in simple terms. "
     repeats = max(1, target_tokens // 10)
     return sentence * repeats
 
 
-# =====================================================================
-# Core Profiling Function for One Context Length
-# =====================================================================
+
 def profile_length(context_len, model=MODEL_NAME):
-    """
-    Sends a prompt of context_len to Ollama in streaming mode.
-    Measures:
-      1. TTFT (Time To First Token)
-      2. Inter-Token Latency (ITL)
-      3. Total generation time
-      4. GPU VRAM used
-    """
     prompt = build_prompt(context_len)
 
     payload = {
@@ -93,23 +72,19 @@ def profile_length(context_len, model=MODEL_NAME):
 
     total_time = time.perf_counter() - start_time
 
-    # 1. Time to First Token (TTFT)
     ttft = chunk_times[0] - start_time if chunk_times else 0.0
 
-    # 2. Inter-Token Latency (average gap between subsequent tokens)
     if len(chunk_times) > 1:
         gaps = [chunk_times[i] - chunk_times[i - 1] for i in range(1, len(chunk_times))]
         avg_itl = sum(gaps) / len(gaps)
     else:
         avg_itl = 0.0
 
-    # 3. Tokens and Throughput
     actual_prompt_tokens = last_info.get("prompt_eval_count", context_len)
     gen_tokens = len(chunk_times)
     decode_time = total_time - ttft
     throughput = round(gen_tokens / decode_time, 2) if decode_time > 0 else 0.0
 
-    # 4. GPU VRAM
     vram_gb = get_gpu_vram()
 
     return {
@@ -124,9 +99,6 @@ def profile_length(context_len, model=MODEL_NAME):
     }
 
 
-# =====================================================================
-# Benchmark Runner
-# =====================================================================
 def run_benchmark(lengths=CONTEXT_LENGTHS, model=MODEL_NAME):
     print("=" * 80)
     print("MILESTONE 1: LOCAL MODEL HARDWARE PROFILER")
@@ -146,7 +118,6 @@ def run_benchmark(lengths=CONTEXT_LENGTHS, model=MODEL_NAME):
         except Exception as e:
             print(f"    [!] Error testing length {length}: {e}")
 
-    # Print Summary Table
     print("\n" + "=" * 80)
     print("PROFILING RESULTS SUMMARY")
     print("=" * 80)
@@ -158,7 +129,6 @@ def run_benchmark(lengths=CONTEXT_LENGTHS, model=MODEL_NAME):
               f"{r['decode_throughput_tps']:<15.2f} | {r['peak_vram_gb']:<10.2f}")
     print("=" * 80)
 
-    # Save to CSV
     csv_file = Path("milestone_1_results.csv")
     with csv_file.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=results[0].keys())
@@ -168,15 +138,12 @@ def run_benchmark(lengths=CONTEXT_LENGTHS, model=MODEL_NAME):
     print(f"\n[OK] Results saved to {csv_file.resolve()}\n")
 
 
-# =====================================================================
-# Main
-# =====================================================================
+
 def main():
     parser = argparse.ArgumentParser(description="Milestone 1: Model Hardware Profiler")
     parser.add_argument("--model", default=MODEL_NAME, help=f"Model name (default: {MODEL_NAME})")
     args = parser.parse_args()
 
-    # Verify Ollama is accessible
     try:
         req = urllib.request.Request("http://localhost:11434/api/tags")
         with urllib.request.urlopen(req, timeout=3):
@@ -191,3 +158,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

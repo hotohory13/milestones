@@ -1,5 +1,5 @@
 context_requested,actual_prompt_tokens,ttft_sec,inter_token_latency_sec,decode_throughput_tps,total_time_sec,peak_vram_gb,sample_output
-1024,1032,8.35,0.0535,19.28,10.01,4.29,It seems like you're asking me to repeat the same question multiple ti
-2048,2052,1.061,0.057,18.08,2.83,4.29,It seems like you wanted me to explain a fundamental computer science 
-4096,4102,2.275,0.0698,14.76,4.44,4.3,It seems like you've asked me to explain a fundamental computer scienc
-8192,8202,15.719,0.0929,11.09,18.61,4.32,I think I've reached the limit of my patience.  Let's start fresh. Her
+1024,1032,11.118,0.0507,20.32,12.74,4.15,It seems like you're asking me to repeat the same question multiple ti
+2048,2052,1.017,0.056,18.41,2.81,4.15,It seems like you wanted me to explain a fundamental computer science 
+4096,4102,2.228,0.0693,14.88,4.45,4.14,It seems like you've asked me to explain a fundamental computer scienc
+8192,8202,19.291,0.0923,11.16,22.25,4.17,I think I've reached the limit of my patience.  Let's start fresh. Her
