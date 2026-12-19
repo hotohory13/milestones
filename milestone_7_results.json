@@ -1,0 +1,82 @@
+{
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "served_model": "cs-lora",
+  "base_model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+  "adapter_dir": "/content/lora_adapter",
+  "max_tokens": 64,
+  "concurrency_levels": [
+    1,
+    4,
+    16,
+    32
+  ],
+  "single_request_tps": 7.2,
+  "peak_throughput_tps": 97.3,
+  "throughput_scaling_x": 13.51,
+  "results": [
+    {
+      "concurrency": 1,
+      "total_requests": 16,
+      "succeeded": 16,
+      "failed": 0,
+      "wall_time_sec": 52.895,
+      "total_prompt_tokens": 1133,
+      "total_output_tokens": 381,
+      "throughput_tok_per_sec": 7.2,
+      "requests_per_sec": 0.3,
+      "latency_mean_sec": 3.306,
+      "latency_p50_sec": 3.033,
+      "latency_p95_sec": 4.757,
+      "latency_p99_sec": 4.909,
+      "sample_errors": []
+    },
+    {
+      "concurrency": 4,
+      "total_requests": 16,
+      "succeeded": 16,
+      "failed": 0,
+      "wall_time_sec": 15.46,
+      "total_prompt_tokens": 1133,
+      "total_output_tokens": 381,
+      "throughput_tok_per_sec": 24.64,
+      "requests_per_sec": 1.03,
+      "latency_mean_sec": 3.544,
+      "latency_p50_sec": 3.299,
+      "latency_p95_sec": 5.213,
+      "latency_p99_sec": 5.781,
+      "sample_errors": []
+    },
+    {
+      "concurrency": 16,
+      "total_requests": 16,
+      "succeeded": 16,
+      "failed": 0,
+      "wall_time_sec": 13.403,
+      "total_prompt_tokens": 1133,
+      "total_output_tokens": 381,
+      "throughput_tok_per_sec": 28.43,
+      "requests_per_sec": 1.19,
+      "latency_mean_sec": 11.585,
+      "latency_p50_sec": 11.235,
+      "latency_p95_sec": 13.123,
+      "latency_p99_sec": 13.343,
+      "sample_errors": []
+    },
+    {
+      "concurrency": 32,
+      "total_requests": 32,
+      "succeeded": 32,
+      "failed": 0,
+      "wall_time_sec": 8.684,
+      "total_prompt_tokens": 2260,
+      "total_output_tokens": 845,
+      "throughput_tok_per_sec": 97.3,
+      "requests_per_sec": 3.68,
+      "latency_mean_sec": 6.47,
+      "latency_p50_sec": 6.179,
+      "latency_p95_sec": 8.225,
+      "latency_p99_sec": 8.555,
+      "sample_errors": []
+    }
+  ]
+}

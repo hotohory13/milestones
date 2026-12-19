@@ -5,6 +5,7 @@ __pycache__/
 agent_data/
 lora_adapter/
 milestone_6_data/
+vllm_server.log
 local_llm_student_project/
 milestone1_results.csv
 milestone2_results.json
