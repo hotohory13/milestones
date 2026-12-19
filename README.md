@@ -7,6 +7,7 @@ A clean, student-style project implementing five core local LLM engineering mile
 - **Milestone 3**: Deterministic Schema Extraction Engine (Unconstrained sampling with retries vs. grammar-guided FSM decoding using Pydantic).
 - **Milestone 4**: Self-Hosted Hybrid RAG Pipeline (ChromaDB vector DB, Dense embeddings + BM25 sparse retrieval, Reciprocal Rank Fusion, local cross-encoder reranker, and evaluation of Recall, Precision, and Faithfulness).
 - **Milestone 5**: Self-Hosted ReAct Agent with Tool Execution (Autonomous local loop with SQLite database executor, Python calculation sandbox, local file search, deterministic recursion limits, and graceful error recovery).
+- **Milestone 6**: Domain LoRA Adapter & Evaluation Ablation (Curated 1,065-example CS instruction dataset with cleaning & decontamination, 4-bit NF4 QLoRA fine-tuning of Llama 3.1 8B, and Base vs. Fine-Tuned quantitative ablation on the Week 2 benchmark).
 
 ---
 
@@ -169,6 +170,48 @@ python milestone_5.py
 
 ---
 
+## Milestone 6 — Domain LoRA Adapter & Evaluation Ablation
+
+Implements a single-file domain QLoRA fine-tuning and ablation pipeline evaluated against the 30 Week 2 computer science cases:
+1. **Dataset Curation & Cleaning (`--prepare`)**: Generates, normalizes, deduplicates, and decontaminates **1,065 unique CS instruction examples** (958 train / 107 validation), explicitly excluding exact Week 2 benchmark questions to prevent train-test leakage.
+2. **4-bit QLoRA Fine-Tuning (`--train`)**: Loads a 7B/8B base model (`unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit` by default) in 4-bit NF4 quantization with PEFT LoRA adapters (`r=16`, `lora_alpha=32`, all attention + MLP projections) and prompt-token loss masking (`labels = -100`).
+3. **Quantitative Ablation (`--eval`)**: Evaluates **Base Model vs. Fine-Tuned LoRA Checkpoint** side-by-side on all 30 Week 2 cases (Assertion Pass Rate, LLM-as-a-Judge 1–5 score, latency, answer length, and improved/regressed case diff), saving `milestone_6_results.json`.
+
+### Run:
+```bash
+# Stage 1: Curate & clean 1,000+ CS dataset (runs on CPU)
+python milestone_6.py --prepare
+
+# Stage 2 & 3: QLoRA fine-tuning & Base vs. Fine-Tuned ablation (CUDA GPU, e.g., Colab T4 15GB)
+pip install torch transformers peft bitsandbytes accelerate
+python milestone_6.py --all --batch-size 4 --grad-accum 4 --epochs 2
+```
+
+### QLoRA Training Stats (`lora_adapter/training_stats.json`):
+- **GPU**: NVIDIA Tesla T4 (15 GB VRAM via Google Colab)
+- **Base Model**: `unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit` (4-bit NF4)
+- **Trainable Parameters**: `41,943,040 / 8,072,204,288` (**0.52%**, LoRA `r=16`, `alpha=32`)
+- **Dataset Split**: `958` train / `107` validation (`1,065` clean examples, `0` eval leakage)
+- **Convergence**: Train Loss = **0.6643**, Validation Loss = **0.2459** (2 epochs, ~23.8 min)
+
+### Quantitative Ablation Report (`milestone_6_results.json`):
+| Metric | Base Model (Llama 3.1 8B) | Fine-Tuned (QLoRA) | Delta |
+| :--- | :---: | :---: | :---: |
+| **Assertion Pass Rate (%)** | 80.00% (24/30) | **100.00% (30/30)** | **+20.00% (+6)** |
+| **Improved / Regressed Cases** | — | **6 Improved / 0 Regressed** | Zero regressions |
+| **Avg Judge Score (1–5)** | 4.50 | 4.03 | -0.47* |
+| **Avg Latency (sec)** | 5.913 s | **3.961 s** | **-1.952 s (~33% faster)** |
+| **Avg Answer Length (words)** | 48.2 words | **20.6 words** | **-27.6 words (57% shorter)** |
+
+*\*Note on Judge Score: Using the base model as judge introduces classic verbosity & self-preference bias—awarding 5/5 to its own longer (~48-word) responses and 4/5 to concise (~21-word) fine-tuned answers even though the fine-tuned adapter achieved 30/30 (100%) assertion accuracy with zero regressions.*
+
+**Key Findings:**
+1. **Domain Alignment (+20% Pass Rate)**: QLoRA fine-tuning fixed all 6 base model terminology/precision failures (Cases 3 ROM, 5 Algorithm, 13 Encapsulation, 14 Polymorphism, 19 Foreign Key, and 30 Version Control) with **zero regressions**.
+2. **Conciseness & Speed (-33% Latency)**: The adapter learned the concise CS textbook style (~20.6 words vs. ~48.2 words), cutting per-question inference latency from 5.91s to 3.96s.
+3. **Evaluation Insight (Verbosity Bias)**: Comparing deterministic assertions alongside LLM-as-a-judge revealed how base-model judges favor longer self-generated prose over crisp textbook definitions, reinforcing why multi-metric evaluation is essential.
+
+---
+
 ## Project Structure
 
 ```
@@ -183,6 +226,10 @@ milestones/
 ├── milestone_4_results.json  # Milestone 4: Hybrid RAG evaluation report JSON
 ├── milestone_5.py            # Milestone 5: Self-Hosted ReAct Agent with Tool Execution
 ├── milestone_5_results.json  # Milestone 5: ReAct Agent benchmark report JSON
-├── requirements.txt          # Python dependencies (chromadb, pydantic, pytest)
+├── milestone_6.py            # Milestone 6: Domain QLoRA Fine-Tuning & Ablation
+├── milestone_6_results.json  # Milestone 6: Base vs. Fine-Tuned ablation report JSON
+├── milestone_6_data/         # Curated & cleaned 1,065-example CS JSONL dataset
+├── lora_adapter/             # QLoRA adapter config & training stats
+├── requirements.txt          # Python dependencies
 └── README.md                 # Complete documentation and analysis
 ```

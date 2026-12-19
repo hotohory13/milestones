@@ -222,7 +222,6 @@ TEST_CASES = [
 
 
 def get_ollama_embedding(text, model="nomic-embed-text", host="http://localhost:11434"):
-    """Get dense embedding vector for text using Ollama."""
     data = json.dumps({"model": model, "prompt": text}).encode("utf-8")
     req = urllib.request.Request(f"{host}/api/embeddings", data=data, headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=60) as resp:
@@ -230,7 +229,6 @@ def get_ollama_embedding(text, model="nomic-embed-text", host="http://localhost:
 
 
 def call_ollama(prompt, model="llama3.1:8b", host="http://localhost:11434"):
-    """Call Ollama generation endpoint."""
     data = json.dumps({"model": model, "prompt": prompt, "stream": False}).encode("utf-8")
     req = urllib.request.Request(f"{host}/api/generate", data=data, headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=60) as resp:
@@ -238,7 +236,6 @@ def call_ollama(prompt, model="llama3.1:8b", host="http://localhost:11434"):
 
 
 class BM25Engine:
-    """Okapi BM25 implementation for lexical sparse retrieval."""
     def __init__(self, corpus, k1=1.5, b=0.75):
         self.k1 = k1
         self.b = b
@@ -355,7 +352,6 @@ Ranking:"""
             resp = call_ollama(prompt, model=self.llm_model)
             extracted_ids = re.findall(r"doc_\d+", resp)
             valid_ranked = [cid for cid in extracted_ids if cid in candidate_ids]
-            # Add any missing candidates preserving hybrid order
             for cid in candidate_ids:
                 if cid not in valid_ranked:
                     valid_ranked.append(cid)

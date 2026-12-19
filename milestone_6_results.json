@@ -1,0 +1,379 @@
+{
+  "base_model": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+  "adapter_dir": "lora_adapter",
+  "training_stats": {
+    "base_model": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "epochs": 2,
+    "learning_rate": 0.0002,
+    "train_examples": 958,
+    "val_examples": 107,
+    "trainable_params": 41943040,
+    "total_params": 8072204288,
+    "trainable_pct": 0.52,
+    "train_loss": 0.6643,
+    "eval_loss": 0.2459,
+    "train_time_sec": 1427.39,
+    "gpu_name": "Tesla T4"
+  },
+  "base_summary": {
+    "total": 30,
+    "passed": 24,
+    "pass_rate_pct": 80.0,
+    "avg_judge_score": 4.5,
+    "avg_latency_sec": 5.913,
+    "avg_word_count": 48.2
+  },
+  "finetuned_summary": {
+    "total": 30,
+    "passed": 30,
+    "pass_rate_pct": 100.0,
+    "avg_judge_score": 4.03,
+    "avg_latency_sec": 3.961,
+    "avg_word_count": 20.6
+  },
+  "delta": {
+    "pass_rate_pct": 20.0,
+    "passed_cases": 6,
+    "avg_judge_score": -0.47
+  },
+  "outcome_counts": {
+    "improved": 6,
+    "regressed": 0,
+    "both_pass": 24,
+    "both_fail": 0
+  },
+  "per_case_comparison": [
+    {
+      "id": 1,
+      "question": "What does CPU stand for?",
+      "outcome": "both_pass",
+      "base_passed": true,
+      "ft_passed": true,
+      "base_judge": 5,
+      "ft_judge": 4,
+      "base_answer": "CPU stands for Central Processing Unit, which is the primary component of a computer that performs most instructions that a computer executes. It executes instructions, performs calculations, and controls data transfer in a computer system.",
+      "ft_answer": "CPU stands for Central Processing Unit, the main processor that executes program instructions."
+    },
+    {
+      "id": 2,
+      "question": "What is RAM used for?",
+      "outcome": "both_pass",
+      "base_passed": true,
+      "ft_passed": true,
+      "base_judge": 5,
+      "ft_judge": 4,
+      "base_answer": "RAM (Random Access Memory) is a temporary storage component in a computer that holds data and program instructions that the CPU (Central Processing Unit) uses while running applications, allowing for fast access and processing. It acts as a workspace for the CPU, enabling quick data retrieval and manipulation.",
+      "ft_answer": "RAM stands for Random Access Memory, fast volatile memory that temporarily stores active data and programs."
+    },
+    {
+      "id": 3,
+      "question": "What does ROM mean?",
+      "outcome": "improved",
+      "base_passed": false,
+      "ft_passed": true,
+      "base_judge": 4,
+      "ft_judge": 4,
+      "base_answer": "ROM stands for Read-Only Memory, which is a type of non-volatile memory that stores data or instructions that cannot be modified or erased once written. It is used in computers and other electronic devices to store firmware, such as the BIOS or UEFI, and other permanent data.",
+      "ft_answer": "ROM stands for Read Only Memory, non-volatile memory that holds permanent firmware data."
+    },
+    {
+      "id": 4,
+      "question": "What is an operating system?",
+      "outcome": "both_pass",
+      "base_passed": true,
+      "ft_passed": true,
+      "base_judge": 4,
+      "ft_judge": 4,
+      "base_answer": "An operating system (OS) is a software that manages computer hardware resources and provides a platform for running applications, controlling input/output operations, and performing basic tasks such as file management and process scheduling. It acts as an intermediary between computer hardware and user-level software, enabling efficient and secure execution of programs.",
+      "ft_answer": "An operating system is system software that manages computer hardware and software resources. It schedules processes, allocates memory, controls devices, and provides interfaces for applications."
+    },
+    {
+      "id": 5,
+      "question": "What is an algorithm?",
+      "outcome": "improved",
+      "base_passed": false,
+      "ft_passed": true,
+      "base_judge": 5,
+      "ft_judge": 4,
+      "base_answer": "An algorithm is a well-defined, step-by-step procedure for solving a specific problem or performing a particular task, typically expressed in a programming language. It is a set of instructions that takes input, processes it, and produces a desired output.",
+      "ft_answer": "An algorithm is a finite, well-defined sequence of steps designed to solve a specific problem. Algorithms are evaluated by both time complexity and space complexity."
+    },
+    {
+      "id": 6,
+      "question": "What is a variable?",
+      "outcome": "both_pass",
+      "base_passed": true,
+      "ft_passed": true,
+      "base_judge": 4,
+      "ft_judge": 4,
+      "base_answer": "A variable is a storage location that holds a value in a computer program, allowing it to be referenced and manipulated throughout the code. Variables are typically assigned a name, which is used to identify and access the stored value.",
+      "ft_answer": "A variable is a named storage location in memory used to store and update a value in a program."
+    },
+    {
+      "id": 7,
+      "question": "What is a loop in programming?",
+      "outcome": "both_pass",
+      "base_passed": true,
+      "ft_passed": true,
+      "base_judge": 4,
+      "ft_judge": 4,
+      "base_answer": "A loop in programming is a control structure that allows a program to execute a block of code repeatedly for a specified number of times or until a certain condition is met. It enables the repetition of a set of instructions until a specific condition is satisfied, making it a fundamental concept in programming.",
+      "ft_answer": "A loop is a programming control structure that repeats a block of code while a condition holds."
+    },
+    {
+      "id": 8,
+      "question": "What is a function?",
+      "outcome": "both_pass",
+      "base_passed": true,
+      "ft_passed": true,
+      "base_judge": 5,
+      "ft_judge": 4,
+      "base_answer": "A function in computer science is a block of reusable code that takes in input, performs a specific task or set of tasks, and returns an output. It is a fundamental concept in programming that helps organize and modularize code, making it easier to write, read, and maintain.",
+      "ft_answer": "A function is a reusable block of code designed to perform a specific task and optionally return a value. Functions accept parameters as inputs and isolate local variables from outside code."
+    },
+    {
+      "id": 9,
+      "question": "What does OOP stand for?",
+      "outcome": "both_pass",
+      "base_passed": true,
+      "ft_passed": true,
+      "base_judge": 5,
+      "ft_judge": 4,
+      "base_answer": "OOP stands for Object-Oriented Programming, a programming paradigm that revolves around the concept of objects and classes to organize and structure code. It emphasizes encapsulation, inheritance, and polymorphism to promote modularity and reusability.",
+      "ft_answer": "OOP stands for Object-Oriented Programming, a paradigm that organizes software around objects containing data and methods."
+    },
+    {
+      "id": 10,
+      "question": "What is a class in OOP?",
+      "outcome": "both_pass",
+      "base_passed": true,
+      "ft_passed": true,
+      "base_judge": 5,
+      "ft_judge": 4,
+      "base_answer": "In Object-Oriented Programming (OOP), a class is a blueprint or template that defines the properties and behaviors of an object, including its attributes (data) and methods (functions). A class is essentially a design pattern or a template that can be used to create multiple objects with similar characteristics.",
+      "ft_answer": "In OOP, a class is a blueprint or template used for creating objects with shared attributes and methods. A class itself is a definition; memory for object state is allocated when objects are instantiated."
+    },
+    {
+      "id": 11,
+      "question": "What is an object in OOP?",
+      "outcome": "both_pass",
+      "base_passed": true,
+      "ft_passed": true,
+      "base_judge": 4,
+      "ft_judge": 4,
+      "base_answer": "In Object-Oriented Programming (OOP), an object is an instance of a class that has its own set of attributes (data) and methods (functions) that define its behavior. It encapsulates both the data and the functions that operate on that data, providing a blueprint for real-world entities.",
+      "ft_answer": "In OOP, an object is a concrete instance of a class holding specific attribute values and behavior."
+    },
+    {
+      "id": 12,
+      "question": "What is inheritance?",
+      "outcome": "both_pass",
+      "base_passed": true,
+      "ft_passed": true,
+      "base_judge": 5,
+      "ft_judge": 4,
+      "base_answer": "Inheritance is a fundamental concept in object-oriented programming (OOP) that allows one class to inherit properties, methods, and behavior from another class, creating a new class that is a modified version of the parent class. This enables code reuse, reduces duplication, and promotes modularity in software design.",
+      "ft_answer": "In OOP, inheritance is a mechanism where a subclass inherits and reuses properties and methods from a parent class."
+    },
+    {
+      "id": 13,
+      "question": "What is encapsulation?",
+      "outcome": "improved",
+      "base_passed": false,
+      "ft_passed": true,
+      "base_judge": 5,
+      "ft_judge": 4,
+      "base_answer": "Encapsulation is a fundamental concept in object-oriented programming (OOP) that binds together the data and the methods that manipulate that data, hiding the implementation details from the outside world and exposing only the necessary information through public interfaces. This helps to promote data hiding, modularity, and reusability in software design.",
+      "ft_answer": "Encapsulation wraps data and methods together inside a class while restricting direct access to internal state."
+    },
+    {
+      "id": 14,
+      "question": "What is polymorphism?",
+      "outcome": "improved",
+      "base_passed": false,
+      "ft_passed": true,
+      "base_judge": 4,
+      "ft_judge": 4,
+      "base_answer": "Polymorphism is a fundamental concept in object-oriented programming (OOP) that allows objects of different classes to be treated as objects of a common superclass, enabling the same method to be invoked on different data types. This is achieved through method overriding or method overloading, where a subclass provides a different implementation of a method already defined in its superclass.",
+      "ft_answer": "Polymorphism allows different classes or entities to provide different implementations behind a shared interface."
+    },
+    {
+      "id": 15,
+      "question": "What is a database?",
+      "outcome": "both_pass",
+      "base_passed": true,
+      "ft_passed": true,
+      "base_judge": 4,
+      "ft_judge": 4,
+      "base_answer": "A database is a collection of organized data that is stored in a way that allows for efficient retrieval and manipulation of the data. It is a structured repository of information that can be accessed, updated, and managed using various operations such as insertion, deletion, and querying.",
+      "ft_answer": "A database is an organized collection of structured data stored electronically for efficient access and management."
+    },
+    {
+      "id": 16,
+      "question": "What does SQL stand for?",
+      "outcome": "both_pass",
+      "base_passed": true,
+      "ft_passed": true,
+      "base_judge": 5,
+      "ft_judge": 5,
+      "base_answer": "SQL stands for Structured Query Language, which is a standard language for managing and manipulating data stored in relational database management systems. It is used to perform various operations such as creating, modifying, and querying databases.",
+      "ft_answer": "SQL stands for Structured Query Language, the standard language for querying and managing relational databases."
+    },
+    {
+      "id": 17,
+      "question": "What does SELECT do in SQL?",
+      "outcome": "both_pass",
+      "base_passed": true,
+      "ft_passed": true,
+      "base_judge": 4,
+      "ft_judge": 4,
+      "base_answer": "In SQL, the SELECT statement is used to retrieve data from a database table, allowing users to specify which columns to include in the output and filter the results based on conditions. It is essentially used to extract specific data from a database.",
+      "ft_answer": "In SQL, the SELECT statement retrieves specific columns and rows of data from one or more database tables."
+    },
+    {
+      "id": 18,
+      "question": "What is a primary key?",
+      "outcome": "both_pass",
+      "base_passed": true,
+      "ft_passed": true,
+      "base_judge": 4,
+      "ft_judge": 4,
+      "base_answer": "A primary key is a unique identifier for each record in a database table, consisting of one or more columns that uniquely identify each row and are used to distinguish it from other rows. It ensures data integrity by preventing duplicate records and allowing for efficient data retrieval and manipulation.",
+      "ft_answer": "A primary key is a column or set of columns in a database table that uniquely identifies each row."
+    },
+    {
+      "id": 19,
+      "question": "What is a foreign key?",
+      "outcome": "improved",
+      "base_passed": false,
+      "ft_passed": true,
+      "base_judge": 4,
+      "ft_judge": 4,
+      "base_answer": "A foreign key is a column in a database table that references the primary key of another table, establishing a relationship between the two tables and ensuring data consistency. It helps maintain data integrity by preventing the deletion of referenced data.",
+      "ft_answer": "A foreign key is a column in one table that links a row to the primary key of another table. It enforces referential integrity so child rows cannot point to nonexistent parent records."
+    },
+    {
+      "id": 20,
+      "question": "What is an IP address?",
+      "outcome": "both_pass",
+      "base_passed": true,
+      "ft_passed": true,
+      "base_judge": 4,
+      "ft_judge": 4,
+      "base_answer": "An IP address is a unique numerical label assigned to each device connected to a computer network, used to identify and communicate with that device. It is typically represented as a series of four numbers separated by dots, such as 192.168.1.1.",
+      "ft_answer": "An IP address is a unique numerical identifier assigned to each device connected to a computer network. IPv4 uses 32-bit addresses while IPv6 expands to 128-bit addresses to prevent exhaustion."
+    },
+    {
+      "id": 21,
+      "question": "What is HTTP?",
+      "outcome": "both_pass",
+      "base_passed": true,
+      "ft_passed": true,
+      "base_judge": 5,
+      "ft_judge": 4,
+      "base_answer": "HTTP (Hypertext Transfer Protocol) is a standard communication protocol used for transferring data over the internet, enabling web browsers to request and receive web pages, images, and other resources from servers. It is a request-response protocol, where a client (usually a web browser) sends an HTTP request to a server, which then responds with the requested data.",
+      "ft_answer": "HTTP stands for Hypertext Transfer Protocol, the application-layer network protocol used for web communication."
+    },
+    {
+      "id": 22,
+      "question": "What is HTTPS?",
+      "outcome": "both_pass",
+      "base_passed": true,
+      "ft_passed": true,
+      "base_judge": 4,
+      "ft_judge": 4,
+      "base_answer": "HTTPS (Hypertext Transfer Protocol Secure) is a secure communication protocol that uses encryption to protect data exchanged between a client (usually a web browser) and a server, ensuring confidentiality, integrity, and authenticity of the data. It uses Transport Layer Security (TLS) or its predecessor, Secure Sockets Layer (SSL), to establish a secure connection.",
+      "ft_answer": "HTTPS is HTTP protected with TLS encryption for secure, confidential, and authenticated web communication."
+    },
+    {
+      "id": 23,
+      "question": "What is encryption?",
+      "outcome": "both_pass",
+      "base_passed": true,
+      "ft_passed": true,
+      "base_judge": 5,
+      "ft_judge": 4,
+      "base_answer": "Encryption is the process of converting plaintext (readable data) into ciphertext (unreadable data) using an algorithm, making it secure and protected from unauthorized access. It involves scrambling the data using a secret key or password, ensuring only authorized individuals with the decryption key can access the original information.",
+      "ft_answer": "Encryption secures data by converting readable plaintext into unreadable ciphertext so only holders of a key can read it."
+    },
+    {
+      "id": 24,
+      "question": "What is a hash function?",
+      "outcome": "both_pass",
+      "base_passed": true,
+      "ft_passed": true,
+      "base_judge": 5,
+      "ft_judge": 4,
+      "base_answer": "A hash function is a one-way mathematical function that takes an input (usually a string or a number) and produces a fixed-size output, known as a hash value or digest, which is unique for each input. Hash functions are used in various applications, such as data storage and retrieval, data integrity verification, and password storage, to ensure data consistency and security.",
+      "ft_answer": "A hash function maps arbitrary-size input data into a fixed-size output digest, known as a digest or fingerprint. It is deterministic and one-way, making it infeasible to reverse the original input from the digest."
+    },
+    {
+      "id": 25,
+      "question": "What is machine learning?",
+      "outcome": "both_pass",
+      "base_passed": true,
+      "ft_passed": true,
+      "base_judge": 5,
+      "ft_judge": 4,
+      "base_answer": "Machine learning is a subset of artificial intelligence that involves training algorithms to learn from data, enabling them to make predictions, classify objects, or make decisions without being explicitly programmed. It allows computers to improve their performance on a task by automatically adjusting their parameters based on the data they receive.",
+      "ft_answer": "Machine learning is a field of AI where algorithms learn patterns from data to make predictions or decisions. Instead of following hand-coded rules, models adjust parameters automatically from observed examples."
+    },
+    {
+      "id": 26,
+      "question": "What is supervised learning?",
+      "outcome": "both_pass",
+      "base_passed": true,
+      "ft_passed": true,
+      "base_judge": 5,
+      "ft_judge": 4,
+      "base_answer": "Supervised learning is a type of machine learning where the model is trained on labeled data, meaning the correct output is provided for each input, allowing the model to learn the mapping between inputs and outputs. The goal is to enable the model to make accurate predictions on new, unseen data by learning from the labeled examples.",
+      "ft_answer": "Supervised learning trains machine learning models on labelled examples containing inputs paired with target outputs."
+    },
+    {
+      "id": 27,
+      "question": "What is overfitting?",
+      "outcome": "both_pass",
+      "base_passed": true,
+      "ft_passed": true,
+      "base_judge": 5,
+      "ft_judge": 4,
+      "base_answer": "Overfitting is a phenomenon in machine learning where a model is too closely tailored to the training data, resulting in poor performance on new, unseen data due to its inability to generalize well. This occurs when a model has high training accuracy but low test accuracy, indicating that it has memorized the training data rather than learning the underlying patterns.",
+      "ft_answer": "Overfitting occurs when a model memorizes training data and noise so closely that it fails to generalize to new data."
+    },
+    {
+      "id": 28,
+      "question": "What is a neural network?",
+      "outcome": "both_pass",
+      "base_passed": true,
+      "ft_passed": true,
+      "base_judge": 4,
+      "ft_judge": 4,
+      "base_answer": "A neural network is a computational model inspired by the structure and function of the human brain, consisting of interconnected nodes (neurons) that process and transmit information through complex patterns of activation. It's a type of machine learning model that can learn and improve its performance on a task by adjusting the connections between these nodes.",
+      "ft_answer": "A neural network is a computational model made of layers of connected units (neurons) with learned weights."
+    },
+    {
+      "id": 29,
+      "question": "What is an API?",
+      "outcome": "both_pass",
+      "base_passed": true,
+      "ft_passed": true,
+      "base_judge": 4,
+      "ft_judge": 4,
+      "base_answer": "An API (Application Programming Interface) is a set of defined rules and protocols that enables different software systems to communicate with each other, allowing them to exchange data and functionality. It acts as an intermediary between a client (e.g., a web application) and a server, providing a standardized interface for requesting and receiving data.",
+      "ft_answer": "An API, or Application Programming Interface, defines the rules and endpoints for how software components communicate. It lets applications request data or invoke functionality from another service without exposing internal code."
+    },
+    {
+      "id": 30,
+      "question": "What is version control?",
+      "outcome": "improved",
+      "base_passed": false,
+      "ft_passed": true,
+      "base_judge": 4,
+      "ft_judge": 4,
+      "base_answer": "Version control is a system that tracks changes made to software code, documents, or other digital content over time, allowing multiple developers to collaborate and manage different versions of a project. It enables users to record changes, compare different versions, and revert to previous versions if needed.",
+      "ft_answer": "Version control tracks changes made to source code and files over time in a structured commit history."
+    }
+  ]
+}

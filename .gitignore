@@ -3,6 +3,8 @@ __pycache__/
 .pytest_cache/
 .venv/
 agent_data/
+lora_adapter/
+milestone_6_data/
 local_llm_student_project/
 milestone1_results.csv
 milestone2_results.json
