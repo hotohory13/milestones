@@ -9,6 +9,7 @@ A clean, student-style project implementing five core local LLM engineering mile
 - **Milestone 5**: Self-Hosted ReAct Agent with Tool Execution (Autonomous local loop with SQLite database executor, Python calculation sandbox, local file search, deterministic recursion limits, and graceful error recovery).
 - **Milestone 6**: Domain LoRA Adapter & Evaluation Ablation (Curated 1,065-example CS instruction dataset with cleaning & decontamination, 4-bit NF4 QLoRA fine-tuning of Llama 3.1 8B, and Base vs. Fine-Tuned quantitative ablation on the Week 2 benchmark).
 - **Milestone 7**: Production vLLM Deployment & Concurrency Benchmarking (Serving the Week 6 LoRA fine-tuned model via vLLM's OpenAI-compatible HTTP API with async Python load testing across 1, 4, 16, and 32 concurrent requests measuring throughput and P50/P95/P99 latency).
+- **Milestone 8**: Quantization Profiling & Compression Benchmark (Quantizing/evaluating FP16 vs. INT8 vs. 4-bit AWQ vs. 4-bit GGUF `Q4_K_M`, measuring memory reduction, generation speedup, Week 2 perplexity degradation, and Accuracy vs. VRAM Pareto frontier).
 
 ---
 
@@ -246,6 +247,45 @@ python milestone_7.py --base-url http://127.0.0.1:8000/v1 --model cs-lora
 
 ---
 
+## Milestone 8 — Quantization Profiling & Compression Benchmark
+
+Profiles model compression trade-offs across **FP16, INT8, 4-bit AWQ, and 4-bit GGUF (`Q4_K_M`)** on the 30-case Week 2 benchmark:
+1. **Quantization Pipeline (`--quantize`)**: Merges the Week 6 LoRA adapter into FP16 (`merge_and_unload()`), quantizes to **4-bit AWQ** (`AutoAWQ` GEMM, `group_size=128`), and converts + quantizes to **4-bit GGUF `Q4_K_M`** (`llama.cpp`).
+2. **Unified Compression Benchmark**: Measures **weight footprint & peak VRAM reduction (%)**, **generation speedup (`tok/s`)**, **exact Perplexity (PPL) degradation on Week 2 Q&As**, and **Week 2 Assertion Accuracy (%)**.
+3. **Pareto Frontier**: Identifies the mathematically Pareto-optimal configurations balancing Accuracy vs. Memory Footprint, saving `milestone_8_results.json`.
+
+### Run (on Linux / Colab CUDA GPU):
+```bash
+pip install vllm bitsandbytes llama-cpp-python
+
+# Benchmark FP16 vs INT8 vs AWQ-4bit vs GGUF Q4_K_M on Week 2 test suite
+python milestone_8.py --formats fp16 int8 awq gguf
+
+# Or merge Week 6 LoRA and quantize from scratch first
+python milestone_8.py --quantize --adapter-dir lora_adapter
+```
+
+### Compression & Pareto Frontier Results (`milestone_8_results.json` on NVIDIA L4 24 GB):
+| Variant | Weight Footprint | Memory Reduction | Peak VRAM | Speed (tok/s) | Speedup | Perplexity (PPL) | Δ PPL (%) | Week 2 Accuracy | Pareto Frontier |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **FP16 Baseline (16-bit)** | 14.96 GB | +0.0% | 15.27 GB | 15.74 tok/s | 1.00x | 17.270 | +0.00% | **80.0% (24/30)** | **OPTIMAL** |
+| **INT8 (bitsandbytes)** | 8.46 GB | -43.5% | 9.00 GB | 7.01 tok/s | 0.45x | 18.382 | +6.44% | 73.3% (22/30) | Dominated |
+| **AWQ 4-bit (vLLM Marlin)** | 5.34 GB | -64.3% | 9.39 GB\* | 19.91 tok/s | **1.26x** | **16.031** | **-7.18%** | 73.3% (22/30) | Dominated |
+| **GGUF Q4_K_M (`llama.cpp`)** | **4.58 GB** | **-69.4%** | **4.98 GB** | **48.29 tok/s** | **3.07x** | 17.709 | **+2.54%** | **76.7% (23/30)** | **OPTIMAL** |
+
+*\*Note: AWQ Peak VRAM includes vLLM's pre-allocated KV cache pool (~3.2 GB) in addition to the 5.34 GB 4-bit weights.*
+
+**Pareto Frontier (Accuracy vs. Memory Footprint):**
+- **`GGUF Q4_K_M` (`4.58 GB`, `76.7%` accuracy, `48.29 tok/s`)**: Best compression-efficiency point — cuts weight memory by **69.4%**, runs **3.07x faster** than FP16, fits safely inside a 6 GB consumer GPU (`4.98 GB` Peak VRAM), and loses only **+2.54%** perplexity (1 question vs. FP16).
+- **`FP16 Baseline` (`14.96 GB`, `80.0%` accuracy, `15.74 tok/s`)**: Highest accuracy ceiling when 16+ GB VRAM is available.
+
+**Key Findings:**
+1. **GGUF Q4_K_M Wins Local Single-User Deployment**: Achieves **69.4% memory reduction** and **3.07x generation speedup** with minimal perplexity degradation (`+2.54%`), placing it squarely on the Accuracy vs. VRAM Pareto frontier.
+2. **AWQ 4-bit Preserves Perplexity & Excels in Batched Serving**: Activation-aware scaling kept AWQ perplexity lowest (`16.031`) while shrinking weights by **64.3%** and delivering **1.26x** single-stream speedup (and **13.5x** concurrent scaling in vLLM, Milestone 7).
+3. **Why INT8 Is Dominated**: `bitsandbytes` `LLM.int8()` mixed-precision outlier decomposition adds dequantization latency overhead (`0.45x` at batch=1) while consuming almost double the VRAM of 4-bit GGUF with lower accuracy.
+
+---
+
 ## Project Structure
 
 ```
@@ -264,6 +304,8 @@ milestones/
 ├── milestone_6_results.json  # Milestone 6: Base vs. Fine-Tuned ablation report JSON
 ├── milestone_7.py            # Milestone 7: vLLM Deployment & Concurrency Benchmark
 ├── milestone_7_results.json  # Milestone 7: vLLM concurrency benchmark report JSON
+├── milestone_8.py            # Milestone 8: Quantization Profiling (AWQ & GGUF) & Pareto Frontier
+├── milestone_8_results.json  # Milestone 8: Compression & Pareto frontier report JSON
 ├── requirements.txt          # Python dependencies
 └── README.md                 # Complete documentation and analysis
 ```

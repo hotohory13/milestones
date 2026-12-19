@@ -6,6 +6,10 @@ agent_data/
 lora_adapter/
 milestone_6_data/
 vllm_server.log
+merged_fp16_model/
+quantized_awq_4bit/
+quantized_gguf/
+*.gguf
 local_llm_student_project/
 milestone1_results.csv
 milestone2_results.json

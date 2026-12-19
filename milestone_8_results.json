@@ -1,0 +1,89 @@
+{
+  "benchmark": "Milestone 8 \u2014 Quantization Profiling & Compression Benchmark",
+  "gpu": "NVIDIA L4 (24 GB VRAM)",
+  "week2_cases": 30,
+  "formats": [
+    "fp16",
+    "int8",
+    "awq",
+    "gguf"
+  ],
+  "results": [
+    {
+      "name": "FP16 Baseline",
+      "format": "fp16",
+      "bits": 16,
+      "model_source": "unsloth/Meta-Llama-3.1-8B-Instruct",
+      "weight_footprint_gb": 14.96,
+      "peak_vram_gb": 15.27,
+      "tokens_per_sec": 15.74,
+      "perplexity": 17.2701,
+      "week2_passed": 24,
+      "week2_total": 30,
+      "week2_accuracy_pct": 80.0,
+      "memory_reduction_pct": 0.0,
+      "speedup_vs_base_x": 1.0,
+      "ppl_delta": 0.0,
+      "ppl_degradation_pct": 0.0,
+      "pareto_optimal": true
+    },
+    {
+      "name": "INT8 (8-bit)",
+      "format": "int8",
+      "bits": 8,
+      "model_source": "unsloth/Meta-Llama-3.1-8B-Instruct",
+      "weight_footprint_gb": 8.46,
+      "peak_vram_gb": 9.0,
+      "tokens_per_sec": 7.01,
+      "perplexity": 18.3819,
+      "week2_passed": 22,
+      "week2_total": 30,
+      "week2_accuracy_pct": 73.33,
+      "memory_reduction_pct": 43.45,
+      "speedup_vs_base_x": 0.45,
+      "ppl_delta": 1.1118,
+      "ppl_degradation_pct": 6.44,
+      "pareto_optimal": false
+    },
+    {
+      "name": "AWQ 4-bit",
+      "format": "awq_4bit",
+      "bits": 4,
+      "model_source": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+      "weight_footprint_gb": 5.34,
+      "peak_vram_gb": 9.39,
+      "tokens_per_sec": 19.91,
+      "perplexity": 16.0305,
+      "week2_passed": 22,
+      "week2_total": 30,
+      "week2_accuracy_pct": 73.33,
+      "memory_reduction_pct": 64.3,
+      "speedup_vs_base_x": 1.26,
+      "ppl_delta": -1.2396,
+      "ppl_degradation_pct": -7.18,
+      "pareto_optimal": false
+    },
+    {
+      "name": "GGUF Q4_K_M",
+      "format": "gguf_q4_k_m",
+      "bits": 4,
+      "model_source": "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+      "weight_footprint_gb": 4.58,
+      "peak_vram_gb": 4.98,
+      "tokens_per_sec": 48.29,
+      "perplexity": 17.709,
+      "week2_passed": 23,
+      "week2_total": 30,
+      "week2_accuracy_pct": 76.67,
+      "memory_reduction_pct": 69.39,
+      "speedup_vs_base_x": 3.07,
+      "ppl_delta": 0.4389,
+      "ppl_degradation_pct": 2.54,
+      "pareto_optimal": true
+    }
+  ],
+  "pareto_frontier": [
+    "FP16 Baseline",
+    "GGUF Q4_K_M"
+  ]
+}
